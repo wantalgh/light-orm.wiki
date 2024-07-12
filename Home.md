@@ -1,1 +1,1 @@
-Welcome to the light-orm wiki!
+Welcome to the light-orm wiki
