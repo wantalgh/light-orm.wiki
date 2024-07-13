@@ -28,7 +28,7 @@ Accessing SqlServer, assuming the database connection string is in the variable 
 ```
 DataClient client = new DataClient(() => new SqlConnection(sqlConnStr));
 ```
-Accessing SQLite requires specifying the second parameter of the DataClient constructor to specify the SQLite SQL dialect generator used by the tool.
+Accessing SQLite requires specifying the second param of the DataClient constructor to specify the SQLite SQL dialect generator used by the tool.
 ```
 DataClient client = new DataClient(() => new SQLiteConnection(sqliteConnStr), new Sqlite3SqlBuilder());
 ```
@@ -52,15 +52,15 @@ public class User
     public DateTime BirthDate { get; set; }
 }
 ```
-Querying data mainly uses the DataClient.ExecuteModels method, which has parameters such as sql, parameter, skip, and take. Using these parameters can complete a variety of data query fuctions.
+Querying data mainly uses the DataClient.ExecuteModels method, which has params such as sql, parameter, skip, and take. Using these params can complete a variety of data query fuctions.
 
 By calling the ExecuteModels methods, pass the query SQL statement and the type of the query result data class, you can execute SQL and map the query results to a list of objects with just one line of code:
 ```
 IEnumerable<User> users = client.ExecuteModels<User>("SELECT * FROM User");
 ```
-ExecuteModels will execute the SELECT statement passed to the method's sql parameter, and then generate an instance of data object for each row of data retrieved from the database, mapping the data to object properties whth the same column names by default. 
+ExecuteModels will execute the SELECT statement passed to the method's sql param, and then generate an instance of data object for each row of data retrieved from the database, mapping the data to object properties whth the same column names by default. 
 
-The ExecuteModels method supports SQL parameterized queries. You can easily pass an anonymous object to the second parameter of the method. It also only takes one line of code:
+The ExecuteModels method supports SQL parameterized queries. You can easily pass an anonymous object to the parameter param of the method. It also only takes one line of code:
 ```
 IEnumerable<User> users = client.ExecuteModels<User>("SELECT * FROM User WHERE Id = @QueryId",  new { QueryId = 1});
 ```
@@ -69,7 +69,7 @@ You can also pass multiple query parameters at the same time：
 ```
 IEnumerable<User> users = client.ExecuteModels<User>("SELECT * FROM User WHERE Id = @QueryId OR Name LIKE @SearchName",  new { QueryId = 1, SearchName = "%name%" });
 ```
-If not provide the method's sql parameter content, the ExecuteModels method will automatically use **the class name of the result data as the tables name** and **the property name as the column name** to generate a SELECT statement and execute it, for example:
+If not provide the method's sql param content, the ExecuteModels method will automatically use **the class name of the result data as the tables name** and **the property name as the column name** to generate a SELECT statement and execute it, for example:
 ```
 IEnumerable<User> users = client.ExecuteModels<User>();
 ```
@@ -77,7 +77,7 @@ The code above is equivalent to executing：
 ```
 IEnumerable<User> users = client.ExecuteModels<User>("SELECT Id, Name, BirthDate FROM User");
 ```
-If the sql parameter is not provided but an object for the second parameter is provided, the ExecuteModels method will add a WHERE condition when generating the SELECT statement, conditions have the same name as parameter object's properties, and multiple conditions are connected with AND by defalt, for example:：
+If the sql param is not provided but an object for the parameter param is provided, the ExecuteModels method will add a WHERE condition when generating the SELECT statement, conditions have the same name as parameter object's properties, and multiple conditions are connected with AND by defalt, for example:：
 ```
 IEnumerable<User> users = client.ExecuteModels<User>(parameter: new { Id = 1, Name = "name" });
 ```
@@ -86,7 +86,7 @@ The code above is equivalent to executing：
 IEnumerable<User> users = client.ExecuteModels<User>("SELECT Id, Name, BirthDate FROM User WHERE Id = @Id AND Name = @Name", new { Id = 1, Name = "name" });
 ```
 
-When automatically generating a SELECT statement, if the object's class name is inconsistent with the table name, you can use the tableName parameter to specify the table name used when generating the SELECT statement, for example: 
+When automatically generating a SELECT statement, if the object's class name is inconsistent with the table name, you can use the tableName param to specify the table name used when generating the SELECT statement, for example: 
 ```
 IEnumerable<User> users = client.ExecuteModels<User>(tableName: "User2");
 ```
@@ -95,7 +95,7 @@ The ExecuteModels method generates as SELECT statement using the specify table n
 IEnumerable<User> users = client.ExecuteModels<User>("SELECT Id, Name, BirthDate FROM User2");
 ```
 
-The ExecuteMethods method supports generating a SELECT statement with pagination mechanism. When no sql content is provided and the method parameters skip and take are not null, for example:
+The ExecuteMethods method supports generating a SELECT statement with pagination mechanism. When no sql content is provided and the method params skip and take are not null, for example:
 ```
 IEnumerable<User> users = client.ExecuteModels<User>(skip: 0, take: 10);
 ```
@@ -119,17 +119,23 @@ IEnumerable<User> users = client.ExecuteModels<User>(sql);
 ```
 If all table's field naming conventions have a consistent conversion relationship with the data object, you can customize an ISqlDialectBuilder to generate SELECT statements with AS uniformly to handle this relationsip.
 
-The ExecuteModels method supports calling stored procedures by setting the commandType parameter to StoredProcedure. For example, if there is a stored procedure sp_queryuserbyname in the database that acceps a Name parameter and returns the query result, you can:
+The ExecuteModels method supports calling stored procedures by setting the commandType param to StoredProcedure. For example, if there is a stored procedure sp_queryuserbyname in the database that acceps a Name parameter and returns the query result, you can:
 ```
 IEnumerable<User> users = client.ExecuteModels<User>("sp_queryuserbyname", parameter: new { Name = "name" }, commandType: CommandType.StoredProcedure);
 ```
+
+If you want to return a DataTable instead of a list of data mapped to a result object, you can use the ExecuteTable method, which receives the SQL statement to be executed and returns a System.Data.DataTable object:
+```
+DataTable users = client.ExecuteTable("SELECT Id, Name, BirthDate FROM User");
+```
+
 If you only need to query a single record, you can call the ExecuteModel method. ExecuteModel has the same query functionality as ExecuteModels, but only return the first result:
 ```
 User user = client.ExecuteModel<User>();
 ```
 This is equivalent to executing:
 ```
-User user = client.ExecuteModels<User>().FirstOrDefault();
+User user = client.ExecuteModels<User>(skip:0, take: 1).FirstOrDefault();
 ```
 If the query returns a single value, you can use the ExecuteObject method, which only maps a single value from the query result:
 ```
@@ -150,11 +156,11 @@ var user = new User()
 };
 int affectedRows = client.InsertModel(user);
 ```
-The InsertModel method's model parameter receives an object, and the method generates an INSERT statement using **the object's class name as the table name**, and **the property name as the column name and parameter**. and then executes it. The above statement is equivalent to executing:
+The InsertModel method's model param receives an object, and the method generates an INSERT statement using **the object's class name as the table name**, and **the property name as the column name and parameter**. and then executes it. The above statement is equivalent to executing:
 ```
 int affectedRows = client.ExecuteNone("INSERT User (Id, Name, BirthDate) VALUES (@Id, @Name, @BirthDate)", new {Id = 1, Name = "name", BirthDate = DateTime.Now});
 ```
-If the data table name is inconsistent with the object name, you can use the tableName parameter to specify the table anme used when automatically generating the INSERT statement, for example:
+If the data table name is inconsistent with the object name, you can use the tableName param to specify the table anme used when automatically generating the INSERT statement, for example:
 ```
 int affectedRows =  client.InsertModel(user, "User2");
 ```
@@ -215,13 +221,13 @@ The UpdateModel method will use **the class name of the object passed in the mod
 ```
 int affectedRows = client.ExecuteNone("UPDATE User SET Id = @Id, Name = @Name, BirthDate = @BirthDate", new { Id = 1, Name = "new", BirthDate = DateTime.Now });
 ```
-It is very dangerous not to specify an update condition, so when using the UpdateModel method, you shoud provide a condition parameter to limit the update scope.
+It is very dangerous not to specify an update condition, so when using the UpdateModel method, you shoud provide a condition param to limit the update scope.
 ```
 int affectedRows = client.UpdateModel(user, new { Id = user.Id });
 ```
 In this way, the UPDATE statement generated by the UpdateModel method will have a WHERE clause, and the **condition object's properties will be used as the query parameters for the WHERE clause**.
 
-When the data table name is inconsistent with the data object class name, you can use the tableName parameter to specify the table name used when generating the UPDATE statement:
+When the data table name is inconsistent with the data object class name, you can use the tableName param to specify the table name used when generating the UPDATE statement:
 ```
 int affectedRows = client.UpdateModel(user, new { Id = user.Id }, "User2");
 ```
