@@ -124,22 +124,27 @@ The ExecuteModels method supports calling stored procedures by setting the comma
 IEnumerable<User> users = client.ExecuteModels<User>("sp_queryuserbyname", parameter: new { Name = "name" }, commandType: CommandType.StoredProcedure);
 ```
 
-If you want to return a DataTable instead of a list of data mapped to a result object, you can use the ExecuteTable method, which receives the SQL statement to be executed and returns a System.Data.DataTable object:
+If you want to return a DataSet instead of a list of data mapped to a result object, you can use the ExecuteDataSet method, which receives the SQL statement to be executed and returns a System.Data.DataSet object。There can be multiple DataTables in a DataSet object, so the SQL executed by this method can query multiple result sets at a time. 
 ```
-DataTable users = client.ExecuteTable("SELECT Id, Name, BirthDate FROM User");
+var sql = """
+          SELECT * FROM Staff WHERE Name LIKE @SearchName 
+          SELECT * FROM Staff2 WHERE Name LIKE @SearchName 
+          SELECT * FROM Staff3 WHERE Name LIKE @SearchName 
+          """;
+DataSet users = client.ExecuteDataSet(sql, new { SearchName = "%name%" });
 ```
 
 If you only need to query a single record, you can call the ExecuteModel method. ExecuteModel has the same query functionality as ExecuteModels, but only return the first result:
 ```
 User user = client.ExecuteModel<User>();
 ```
-This is equivalent to executing:
+This is similar to executing:
 ```
-User user = client.ExecuteModels<User>(skip:0, take: 1).FirstOrDefault();
+User user = client.ExecuteModels<User>().FirstOrDefault();
 ```
-If the query returns a single value, you can use the ExecuteObject method, which only maps a single value from the query result:
+If the query returns a single value, you can use the ExecuteScalar method, which only maps a single value from the query result:
 ```
-int total = client.ExecuteObject<int>("SELECT COUNT(*) FROM User");
+int total = client.ExecuteScalar<int>("SELECT COUNT(*) FROM User");
 ```
 If the executed SQL does not return a result. you can call the ExecuteNone method, which only returns the number of rows affected by the executed SQL:
 ```
@@ -186,17 +191,17 @@ var sql = """
           INSERT User (Name, BirthDate) VALUES (@Name, @BirthDate) 
           SELECT SCOPE_IDENTITY()
           """;
-int autoId = client.ExecuteObject<int>(sql, new { Name = "name", BirthDate = DateTime.Now});
+int autoId = client.ExecuteScalar<int>(sql, new { Name = "name", BirthDate = DateTime.Now});
 ```
 Assuming the Id of the User table in SqlServer is a UNIQUEIDENTIFIER type field, you need the database to generate and reutrn it automatically:
 ```
 var sql = """
           DECLARE @Id UNIQUEIDENTIFIER
           SET @Id = NEWID()
-          INSERT INTO User (Id, Name, Birth_Date) VALUES (@Id , @Name, @Date) 
+          INSERT INTO User (Id, Name, Birth_Date) VALUES (@Id, @Name, @Date) 
           SELECT @Id
           """;
-Guid autoId = client.ExecuteObject<Guid>(sql, new { Name = "name", Date = DateTime.Now});
+Guid autoId = client.ExecuteScalar<Guid>(sql, new { Name = "name", Date = DateTime.Now});
 ```
 Assuming the Id of the User table in SQLite is an INTEGER type auto-increment field, you can:
 ```
@@ -204,7 +209,7 @@ var sql = """
           INSERT INTO User (Name, Birth_Date) VALUES (@Name , @Date);
           SELECT last_insert_rowid()
           """;
-long autoId = client.ExecuteObject<long>(sql, new { Name = "name",  Date = DateTime.Now.ToString("s") });
+long autoId = client.ExecuteScalar<long>(sql, new { Name = "name",  Date = DateTime.Now.ToString("s") });
 ```
 
 To update existing data in the data table, you can call the tool's UpdateModel method, for example:
