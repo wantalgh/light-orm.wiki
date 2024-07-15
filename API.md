@@ -109,35 +109,35 @@ public T ExecuteModel<T>(string sql = null, object parameter = null, string tabl
 **Return result:**    
 The data object automatically generated according to the query results, will only return the first row of the query results. which is similar to ExecuteModels().FirstOrDefault().  
 
-**Call example: **
+**Call example:**
 ```
 Item item = client.ExecuteModel<Item>(parameter: new { Id = 1 });
 ```
 
-## ExeuteDataSet 方法
-ExeuteDataSet方法可以接收要执行的SQL语句，并使用一个System.Data.DataSet对象返回查询结果，DataSet对象内可以有多个DataTable，所以此方法执行的SQL可以一次查询多个结果集。ExecuteDataSet方法不接收类型对象参数，所以不自动生成SELECT语句。  
+## ExeuteDataSet method
+The ExecuteDataSet method can receive the SQL statement to be executed and use a System.Data.DataSet object to return the query resutls. There can be multiple DataTables in the DataSet object, so the SQL executed by this method can query multiple result sets at a time. The ExecuteDataSet method does not receive type object parameters, so it does not automatically generate a SELECT statement.  
 
 **Method signature:**  
 ```
 public DataSet ExeuteDataSet(string sql, object parameter = null, CommandType commandType = CommandType.Text)
 ```
 
-**参数Description: **  
+**Parameter description: **  
 - sql  
   Type: string  
-  Required: Yes  
-  Description: 指定方法要执行的SQL语句，必须提供此参数。要执行的SQL可以一次查询多个数据集。  
+  Required: No  
+  Description: Specifies the SQL statement to be executed by the method. This SQL statement can query multiple result sets at a time.  
 - parameter  
   Type: object
   Required: No  
-  Description: 指定执行SQL时使用的SQL查询参数。此参数接收一个.NET对象，如果提供了此对象，方法会使用此对象的属性生成SQL查询参数，参数名是属性名，参数值是属性的值，生成的查询参数会与SQL内容配合执行。对象有多少个公开属性就会生成多少个查询参数，多个查询参数默认使用AND连接。  
+  Description: Specifies the SQL query parameter used when executing SQL. This parameter receives a .NET object. If this object is provided, the method will use the properties of this object to generate SQL query parameters. The query paramenter anme is the property name, and the query parameter value is the value of the property. The generated query parametes will be executed in conjunction with the SQL content. The number of query parameters generted will be the same as the number of public prpoerties of the object. Multiple query parameters are connected by AND by default.  
 - commandType  
   Type: CommandType  
   Required: No  
-  Description: 指示方法sql参数的内容的类型。默认为CommandType.Text，表示sql内容为SELECT语句，如果sql内容是存储过程名，可以把此参数设为CommandType.StoredProcedure。参数的更多选项可以参考System.Data.CommandType。  
+  Description: Indicates the type of the method sql parameter content. The default is CommandType.Text, indicating that the sql content is a SELECT statement. If the sql content is a stored procedure name, this parameter can be set to CommandType.StoredProcedure. For details, please refer to System.Data.CommandType.   
 
 **Return result:**    
-一个System.Data.DataSet对象，里面有转换成DataTable的查询结果，如果查询结果有多个结果集，DataSet就会有多个DataTable。 
+A System.Data.DataSet object contains the query results converted into DataTable. If the query results have multiple result sets, the DataSet will have multiple DataTables.  
 
 **Call example:**
 ```
@@ -146,34 +146,34 @@ var sql = """
           SELECT * FROM Staff2 WHERE Name LIKE @SearchName  
           SELECT * FROM Staff3 WHERE Name LIKE @SearchName 
           """;
-DataSet results = client.ExecuteDataSet(mSql, new { SearchName = "%name%" });
+DataSet results = client.ExecuteDataSet(sql, new { SearchName = "%name%" });
 ```
 
-## ExecuteScalar 方法
-如果查询返回的结果是一个单值，可以调用ExecuteScalar方法，这个方法只会映射一个单值。方法的泛型参数是标量之类的简单类型，不会自动生成SELECT语句。
+## ExecuteScalar method
+If the query returns a single value, you can call the ExecuteSalar method, which will only map a single value. The generic parameter of the method is a simple type such as a scalar, and the SELECT statement will not be automatically generated. .
 
 **Method signature:**  
 ```
 public T ExecuteScalar<T>(string sql, object parameter = null, CommandType commandType = CommandType.Text)
 ```
 
-**参数Description: **
+**Parameter description:**
 - T
-  Type: 泛型
+  Type: Generic
   Required: Yes
-  Description: 查询结果的类型。因为映射结果是单一值，这个类型也应该是个单值类型。
+  Description: The type of the query result. this type should also be a single value type.  
 - sql  
   Type: string  
   Required: Yes  
-  Description: 指定方法要执行的SQL语句，必须提供此参数。  
+  Description: Specifies the SQL statement to be executed by the method. This parameter must be provided.  
 - parameter  
   Type: object
   Required: No  
-  Description: 指定执行SQL时使用的SQL查询参数。此参数接收一个.NET对象，如果提供了此对象，方法会使用此对象的属性生成SQL查询参数，参数名是属性名，参数值是属性的值，生成的查询参数会与SQL内容配合执行。对象有多少个公开属性就会生成多少个查询参数，多个查询参数默认使用AND连接。  
+  Description: Specifies the SQL query parameter used when executing SQL. This parameter receives a .NET object. If this object is provided, the method will use the properties of this object to generate SQL query parameters. The query paramenter name is the property name, and the query parameter value is the value of the property. The generated query parametes will be executed in conjunction with the SQL content. The number of query parameters generted will be the same as the number of public prpoerties of the object. Multiple query parameters are connected by AND by default.  
 - commandType  
   Type: CommandType  
   Required: No  
-  Description: 指示方法sql参数的内容的类型。默认为CommandType.Text，表示sql内容为SELECT语句，如果sql内容是存储过程名，可以把此参数设为CommandType.StoredProcedure。参数的更多选项可以参考System.Data.CommandType。  
+  Description: Indicates the type of the method sql parameter content. The default is CommandType.Text, indicating that the sql content is a SELECT statement. If the sql content is a stored procedure name, this parameter can be set to CommandType.StoredProcedure. For details, please refer to System.Data.CommandType.  
 
 **Call example:**
 ```
@@ -181,8 +181,8 @@ int total = client.ExecuteScalar<int>("SELECT COUNT(*) FROM Item");
 DateTime now = client.ExecuteScalar<DateTime>("SELECT GETDATE()");
 ```
 
-## ExecuteNone 方法 
-如果要执行的SQL不返回值，可以调用ExecuteNone方法，这个方法会返回执行SQL影响的行数量。
+## ExecuteNone method 
+If the SQL to be executed does not reutrn a value, you can call the ExecuteNone method, which returns the number of rows affected by the execution of SQL.   
 
 **Method signature:**
 ```
@@ -193,18 +193,18 @@ public int ExecuteNone(string sql, object parameter = null, CommandType commandT
 - sql  
   Type: string  
   Required: Yes  
-  Description: 指定方法要执行的SQL语句，必须提供此参数。  
+  Description: Specifies the SQL statement to be executed by the method. This parameter must be provided.  
 - parameter  
   Type: object
   Required: No  
-  Description: 指定执行SQL时使用的SQL查询参数。此参数接收一个.NET对象，如果提供了此对象，方法会使用此对象的属性生成SQL查询参数，参数名是属性名，参数值是属性的值，生成的查询参数会与SQL内容配合执行。对象有多少个公开属性就会生成多少个查询参数，多个查询参数默认使用AND连接。  
+  Description: Specifies the SQL query parameter used when executing SQL. This parameter receives a .NET object. If this object is provided, the method will use the properties of this object to generate SQL query parameters. The query paramenter name is the property name, and the query parameter value is the value of the property. The generated query parameters will be executed in conjunction with the SQL content. The number of query parameters generted will be the same as the number of public prpoerties of the object. Multiple query parameters are connected by AND by default.  
 - commandType  
   Type: CommandType  
   Required: No  
-  Description: 指示方法sql参数的内容的类型。默认为CommandType.Text，表示sql内容为SELECT语句，如果sql内容是存储过程名，可以把此参数设为CommandType.StoredProcedure。参数的更多选项可以参考System.Data.CommandType。  
+  Description: Indicates the type of the method sql parameter content. The default is CommandType.Text, indicating that the sql content is a SELECT statement. If the sql content is a stored procedure name, this parameter can be set to CommandType.StoredProcedure. For details, please refer to System.Data.CommandType.   
 
 **Return result:**
-执行SQL影响的数据行数。
+The number of rows affected by the execution of SQL.  
 
 **Call example: **
 ```
@@ -213,8 +213,8 @@ int affectedRows = client.ExecuteNone("INSERT INTO Item (Id, Name, Stock) VALUES
 client.ExecuteNone("TRUNCATE TABLE Item");
 ```
 
-## InsertModel 方法
-调用InsertModel方法可以使用自动映射机制向数据库中插入记录。
+## InsertModel method
+Calling the InsertModel method can use the automatic mapping mechanism to insert records into the database.  
 
 **Method signature:**
 ```
@@ -223,20 +223,20 @@ public int InsertModel<T>(T model, string tableName = null)
 
 **Parameter description:**
 - T 
-  Type: 泛型  
+  Type: Generic  
   Required: No  
-  Description: 要插入数据对象的类型。如果不提供，则根据数据对象的类型自动推断此参数。  
+  Description: The type of the data object to be inserted. If not provided, this parameter is automatically inferred form the type of the data object.  
 - model
   Type: T
   Required: Yes
-  Description: 要插入的数据对象。方法会根据数据对象自动生成相关INSERT语句，默认生成规则是以数据对象的类名为表名，以数据对象的属性名为列名和参数。注意类的所有公开属性都会生成对应的列子句，如果想灵活的指定要插入的列内容，可以使用匿名对象做为数据对象。
+  Description: The data object to be inserted. The method will automatically generate relevant INSERT statements based on the data object. The default generation rule is to use the class name of the data object as the table name, and the property name of the data object as the column name and parameter. Note that all public properties of the class will generate corresponding column clauses. If you want to flexibly specify the column content to be inserted, you can use an anonymous object as the data object.  
 - tableName
   Type: string
   Required: No
-  Description: 如果表名与数据对象的类名不一致，可以使用此参数指定生成INSERT语句时使用的表名。
+  Description: If the table name is inconsistent with the class name of the data object, you can use this parameter to specify the table name used when generating the INSERT statement.  
 
 **Return result:**  
-返回插入动作影响的数据行数。  
+Returns the number of rows affected by the insert operation.  
 
 
 **Call example: **
@@ -245,8 +245,8 @@ int affectedRows = client.InsertModel(new Item() { Id = 1, Name = "name", Stock 
 int affectedRows = client.InsertModel(new { Name = "name", Stock = 100 }, "Item")
 ```
 
-## UpdateModel 方法
-调用UpdateModel方法可以使用自动映射机制修改数据库中已有的记录。  
+## UpdateModel method
+Calling the UpdateModel method can use the automatic mapping mechanism to modify existing records in the database.  
 
 **Method signature:**  
 ```
@@ -255,24 +255,24 @@ public int UpdateModel<T>(T model, object condition, string tableName = null)
 
 **Parameter description:**  
 - T
-  Type: 泛型
+  Type: Generic
   Required: No
-  Description: 要更新数据对象的类型。如果不提供，则根据数据对象的类型自动推断此参数。
+  Description: The type of the data object to be updated. If not provided, this parameter is automatically inferred based on the type of the data object. 
 - model  
   Type: T
   Required: Yes
-  Description: 要更新的数据对象。方法会根据数据对象自动生成相关UPDATE语句，默认生成规则是以数据对象的类名为表名，以数据对象的属性名为列名和参数。注意类的所有公开属性都会生成对应的列子句，如果想灵活的指定要更新的列内容，可以使用匿名对象做为数据对象。
+  Description: The data object to be updated. The method will automatically generate relevant UPDATE statements based on the data object. The default generation rule is to use the class name of the data object as the table name, and the property name of the data object as the column name and parameter. Note that all public properties of the class will generate corresponding column clauses. If you want to flexibly specify the column content to be updated, you can use an anonymous object as the data object.
 - condition
   Type: object
   Required: Yes
-  Description: 此参数接收一个.NET对象，指定更新操作的条件范围，即生成的UPDATE语句的WHERE条件。默认生成规则是以此对象的公开属性生成WHERE条件，每个属性生成一个条件，条件的列名是属性名，条件的值是属性的值，多个公开属性会生成多个条件，多个条件间默认用AND连接。向此参数传递匿名对象可以灵活的指定更新条件，如果确认UPDATE操作不需要限制条件，可以向此参数传null。
+  Description: This parameter receives a .NET object to specify the scope of the update operation, that is, the WHERE condition of the generated UPDATE statement. The default generation rule is to generate the WHERE condition based on the public properties of this object. Each property generates a condition. The column name of the condition is the property name, and the value of the condition is the property value. Multiple public properties will generate multiple conditions, and multiple conditions are connected by AND by default. Passing an anonymous object to this parameter allows you to flexibly specify the update condition. If you confirm that the UPDATE operation does not require restrictions, you can pass null to this parameter.  
 - tableName
   Type: string
   Required: No
-  Description: 如果表名与数据对象的类名不一致，可以使用此参数指定生成UPDATE语句时使用的表名。
+  Description: If the table name is inconsistent with the class name of the data object, you can use this parameter to specify the table name used when generating the UPDATE statement.  
 
 **Return result:**  
-更新动作影响的数据行数。
+The number of rows affected by the update action.
 
 **Call example: **  
 ```
@@ -280,8 +280,8 @@ int affectedRows = client.UpdateModel(new Item() { Id = 1, Name = "name", Stock 
 int affectedRows = client.UpdateModel(new { Name = "name", Stock = 100 }, new { Id = 1 }, "Item");
 ```
 
-## InsertOrUpdateModel 方法
-为了方便使用，工具提供InsertOrUpdateModel，调用此方法可以指定一个条件，如果数据库中有符合条件的记录就修改它们，否则就插入新记录。
+## InsertOrUpdateModel method
+For ease of use, the tool provides InsertOrUpdateModel. You can call this method to specify a condition. If there are records in the database that meet the conditions, they will be modified; otherwise, new records will be inserted.  
 
 **Method signature:**
 ```
@@ -290,32 +290,32 @@ public int InsertOrUpdateModel<T>(T model, object condition, string tableName = 
 
 **Parameter description:**  
 - T
-  Type: 泛型
-  Required: No
-  Description: 要操作数据对象的类型。如果不提供，则根据数据对象的类型自动推断此参数。
+  Type: Generic  
+  Required: No  
+  Description: The type of the data object to operate on. If not provided, this parameter is automatically inferred from the type of the data object.  
 - model  
   Type: T
   Required: Yes
-  Description: 要操作的数据对象。方法会根据数据对象自动生成相关SQL语句，默认生成规则是以数据对象的类名为表名，以数据对象的属性名为列名和参数。注意类的所有公开属性都会生成对应的列子句，如果想灵活的指定要更新的列内容，可以使用匿名对象做为数据对象。
+  Description: The data object to be operated. The method will automatically generate relevant SQL statements based on the data object. The default generation rule is to use the class name of the data object as the table name, and the property name of the data object as the column name and parameter. Note that all public properties of the class will generate corresponding column clauses. If you want to flexibly specify the column content to be changed, you can use an anonymous object as the data object.  
 - condition
   Type: object
   Required: Yes
-  Description: 此参数接收一个.NET对象，指定更新操作的条件范围，即生成的SQL语句的WHERE条件。默认生成规则是以此对象的公开属性生成WHERE条件，每个属性生成一个条件，条件的列名是属性名，条件的值是属性的值，多个公开属性会生成多个条件，多个条件间默认用AND连接。向此参数传递匿名对象可以灵活的指定条件。
+  Description: This parameter receives a .NET object to specify the scope of the update operation, that is, the WHERE condition of the generated SQL statement. The default generation rule is to generate WHERE conditions based on the public properties of this object. Each property generates a condition. The column name of the condition is the property name, and the value of the condition is the value of the property. Multiple public properties will generate multiple conditions, and multiple conditions are connected by AND by default. Passing an anonymous object to this parameter allows you to specify conditions flexibly.  
 - tableName
   Type: string
   Required: No
-  Description: 如果表名与数据对象的类名不一致，可以使用此参数指定生成SQL语句时使用的表名。
+  Description: If the table name is inconsistent with the class name of the data object, you can use this parameter to specify the table name used when generating SQL statements.  
 
 **Return result:**  
-操作影响的数据行数。  
+The number of rows affected by the operation.  
 
 **Call example: **
 ```
 int affectedRows = client.InsertOrUpdateModel(new { Name = "name", Stock = 100 }, new { Name = "name" }, "Item");
 ```
 
-## DeleteModel 方法
-调用此方法可以方便的删除数据
+## DeleteModel method
+Calling this method can easily delete data.
 
 **Method signature:**
 ```
@@ -326,139 +326,139 @@ public int DeleteModel(string tableName, object condition)
 - tableName
   Type: string
   Required: Yes
-  Description: 要删除数据所在的表名，方法生成DELETE语句时会使用此表名。
+  Description: The name of the table where the data is to be deleted. This table name is used when the method generates a DELETE statement.  
 - condition
   Type: object
   Required: Yes
-  Description: 参数接收一个.NET对象，方法生成DELETE语句时，使用此对对象的公开属性生成WHERE条件，一个属性生成一个条件，条件的列名是属性名，条件的值是属性的值，多个公开属性可以生成多个条件，多个条件间默认使用AND连接。向此参数传递一个匿名对象可以灵活指定删除数据的条件，如果确认DELETE操作不需要WHERE条件，可以向此参数传null。
+  Description: The parameter receives a .NET object. When the method generates a DELETE statement, it uses the public properties of the object to generate the WHERE condition. One property generates one condition. The column name of the condition is the property name, and the value of the condition is the property value. Multiple public properties can generate multiple conditions. Multiple conditions are connected by AND by default. Passing an anonymous object to this parameter can flexibly specify the conditions for deleting data. If you confirm that the DELETE operation does not require a WHERE condition, you can pass null to this parameter.
 
 **Return result:**
-删除操作影响的数据行数。
+The number of rows affected by the delete operation.  
 
 **Call example: **
 ```
 int affectedRows = client.DeleteModel("Item", new { Name = "name" });
 ```
 
-# ISqlDialectBuilder 接口
-## BuildSelectSql 方法
-根据参数指定条件构建SELECT语句。
+# ISqlDialectBuilder interface
+## BuildSelectSql method
+Construct a SELECT statement based on the conditions specified by the parameters.  
 
-**方法签名**：
+**Method signature:**：
 ```
 string BuildSelectSql(string tableName, IEnumerable<string> columns, IEnumerable<KeyValuePair<string, string>> condition, int? skip = null, int? take = null);
 ```
 
-**参数说明**：
+**Parameter description:**：
 - tableName  
   Type: string  
   Required: Yes  
-  Description: 生成SELECT语句时使用的表名。  
+  Description: The table name to use when generating SELECT statements.  
 - columns  
   Type: IEnumerable<string>  
   Required: Yes  
-  Description: 生成SELECT语句时使用的列名。
+  Description: The column names to use when generating the SELECT statement.  
 - condition  
   Type: IEnumerable<KeyValuePair<string, string>>
   Required: No
-  Description: 生成SELECT语句使用的WHERE条件。此参数是一个字典，字典的每一项表示一个条件，项的键指示条件的列名，项的值是条件列等于的参数名，默认生成的多个条件使用AND连接。如果不需要指定WHERE条件，此参数可传null
+  Description: Generates the WHERE condition used in the SELECT statement. This parameter is a dictionary. Each entry in the dictionary represents a condition. The key of the entry indicates the column name of the condition, and the value of the entry is the parameter name that the condition column is equal to. By default, multiple conditions generated are connected using AND. If you do not need to specify a WHERE condition, this parameter can be passed as null.  
 - skip, take
   Type: int
   Required: No
-  Description: 这两个参数指示生成SELECT语句时是否使用分页机制，如果这两个参数都不为null，则生成带分页逻辑的复合SELECT语句，skip指示应该跳过多少行数据，take指示跳过数据后应该取多少行数据。
+  Description: These two parameters indicate whether to use the paging mechanism when generating a SELECT statement. If both parameters are not null, a compound SELECT statement with paging logic is generated. Skip indicates how many rows of data should be skipped, and take indicates how many rows of data should be taken after skipping the data.  
 
 **Retturn result:**  
-生成的SELECT语句。
+The generated SELECT statement.  
 
-## BuildInsertSql 方法
-根据参数指定条件构建INSERT语句。
+## BuildInsertSql method
+Constructs an INSERT statement based on the conditions specified by the parameters.  
 
 **Method signature:**
 ```
 string BuildInsertSql(string tableName, IEnumerable<KeyValuePair<string, string>> columns);
 ```
 
-**参数Description: **
+**Parameter description:**
 - tableName  
   Type: string  
   Required: Yes  
-  Description: 生成INSERT语句时使用的表名。  
+  Description: The table name to use when generating INSERT statements.  
 - columns  
   Type: IEnumerable<KeyValuePair<string, string>>  
   Required: Yes  
-  Description: 生成INSERT语句时使用的列名和参数。此参数是一个字典，字典的每一项都表示一个插入列，项的键指示列名，项的值是列等于的参数名。  
+  Description: The column names and parameters used when generating INSERT statements. This parameter is a dictionary, each entry of which represents an insert column. The key of the entry indicates the column name, and the value of the entry is the parameter name that the column is equal to.  
 
 **Return result:**  
-生成的INSERT语句
+Generated INSERT statements.  
 
-## BuildUpdateSql 方法
-根据参数指定条件构建UPDATE语句。
+## BuildUpdateSql method
+Constructs an UPDATE statement based on the conditions specified by the parameters.  
 
 **Method signature:**
 ```
 string BuildUpdateSql(string tableName, IEnumerable<KeyValuePair<string, string>> columns, IEnumerable<KeyValuePair<string, string>> condition);
 ```
 
-**参数Description: **  
+**Parameter description:**  
 - tableName
   Type: string  
   Required: Yes
-  Description: 生成UPDATE语句时使用的表名。
+  Description: The table name to use when generating UPDATE statements.
 - columns  
   Type: IEnumerable<KeyValuePair<string, string>>
   Required: Yes
-  Description: 生成UPDATE语句时要更新的列名与对应参数。此参数是一个字典，字典中的每一项代表要更新的一列，项的键指示列名，项的值是列名等于的参数名。
+  Description: The column name and corresponding parameter to be updated when generating an UPDATE statement. This parameter is a dictionary, each entry in the dictionary represents a column to be updated, the key of the entry indicates the column name, and the value of the entry is the parameter name that the column name is equal to.  
 - condition
   Type: IEnumerable<KeyValuePair<string, string>>
   Required: No
-  Description: 生成UPDATE语句时要生成的WHERE条件，参参数是一个字典，字典中的第一项代表一个条件，项的键是条件的列名，项的值是条件列等于的参数名，默认生成的多个条件使用AND连接。如果不需要指定WHERE条件，此参数可传null。
+  Description: The WHERE condition to be generated when generating an UPDATE statement. The parameter is a dictionary. The each entry in the dictionary represents a condition. The key of the entry is the column name of the condition, and the value of the entry is the parameter name that the condition column is equal to. By default, multiple conditions generated are connected using AND. If you do not need to specify a WHERE condition, this parameter can be passed as null.
 
 **Return result:**
-生成的UPDATE语句
+Generated UPDATE Statement.  
 
 
-## BuildMergeSql 方法
-根据参数指定条件构建InsertOrUpdate操作的复合SQL语句。复合SQL语句的功能是如果存在指定条件的数就更新它，如果不存在就插入新数据。
+## BuildMergeSql method
+The compound SQL statement of the InsertOrUpdate operation is constructed according to the conditions specified by the parameters. The function of the compound SQL statement is to update the data if the specified conditions exist, and to insert new data if it does not exist.  
 
 **Method signature:**
 ```
 string BuildMergeSql(string tableName, IEnumerable<KeyValuePair<string, string>> columns, IEnumerable<KeyValuePair<string, string>> condition);
 ```
 
-**参数Description: **  
+**Parameter description:**  
 - tableName
   Type: string  
   Required: Yes
-  Description: 生成SQL语句时使用的表名。
+  Description: The table name to use when generating SQL statements.  
 - columns  
   Type: IEnumerable<KeyValuePair<string, string>>
   Required: Yes
-  Description: 生成SQL语句时要更新的列名与对应参数。此参数是一个字典，字典中的每一项代表要更新的一列，项的键指示列名，项的值是列名等于的参数名。
+  Description: The column name and corresponding parameter to be updated when generating SQL statements. This parameter is a dictionary, each entry in the dictionary represents a column to be updated, the key of the entry indicates the column name, and the value of the entry is the parameter name that the column name is equal to.
 - condition
   Type: IEnumerable<KeyValuePair<string, string>>
   Required: No
-  Description: 生成SQL语句时要生成的WHERE条件，参参数是一个字典，字典中的第一项代表一个条件，项的键是条件的列名，项的值是条件列等于的参数名，默认生成的多个条件使用AND连接。如果没指定WHERE条件，此参数可能为null。
+  Description: The WHERE condition to be generated when generating SQL statements. This parameter is a dictionary, each entry in the dictionary represents a condition. The key of the item is the column name of the condition, and the value of the item is the parameter name that the condition column is equal to. By default, multiple conditions generated are connected using AND. If no WHERE condition is specified, this parameter may be null.  
 
 **Return result:**
-生成的能完成InsertOrUpdate操作的复合SQL语句。
+The generated compound SQL statement that can complete the InsertOrUpdate operation.
 
-## BuildDeleteSql 方法
-根据参数指定条件构建DELETE语句。
+## BuildDeleteSql method
+Constructs a DELETE statement based on the conditions specified by the parameters.
 
 **Method signature:**
 ```
 string BuildDeleteSql(string tableName, IEnumerable<KeyValuePair<string, string>> condition);
 ```
 
-**参数Description: **
+**Parameter description:**
 - tablename
   Type: string
   Required: Yes
-  Description: 生成DELETE语句时使用的表名
+  Description: The table name to use when generating the DELETE statement.  
 - condition
   Type: IEnumerable<KeyValuePair<string, string>>
   Required: No
-  Description: 生成DELETE语句时要生成的WHERE条件，参参数是一个字典，字典中的第一项代表一个条件，项的键是条件的列名，项的值是条件列等于的参数名，默认生成的多个条件使用AND连接。如果没指定WHERE条件，此参数为null。
+  Description: The WHERE condition to be generated when generating a DELETE statement. The parameter is a dictionary, each entry in the dictionary represents a condition. The key of the entry is the column name of the condition, and the value of the entry is the parameter name that the condition column is equal to. By default, multiple conditions generated are connected using AND. If no WHERE condition is specified, this parameter is null.
 
 **Return result:**
-生成的DELETE语句。
+The generated DELETE statement.  
