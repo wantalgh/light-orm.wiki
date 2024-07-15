@@ -16,7 +16,7 @@ To make Light-ORM simple and easy to use, the tool adopts a lightweight design w
 # Introduction
 
 ## Reference
-- Search and install on NuGet：
+- Search and install on NuGet: Wantalgh.LightDataClient
 - Download the compiled product or source code of LightDataClient from https://github.com/wantalgh/light-orm.
 
 Introducing this tool into the project will not refer to a specific data source tool library. You need to refer to a specific database access tool for your project according to your needs, such as Microsoft.Data.SqlClient for accessing SqlServer and System.Data.SQLite.Core for accessing SQLite.
