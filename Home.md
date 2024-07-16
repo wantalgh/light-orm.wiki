@@ -16,7 +16,7 @@ To make Light-ORM simple and easy to use, the tool adopts a lightweight design w
 # Introduction
 
 ## Reference
-Choose one of the two methods:  
+Choose one of the following methods:  
 - Search and install on NuGet: Wantalgh.LightDataClient
 - Download the compiled product or source code of LightDataClient from https://github.com/wantalgh/light-orm.
 
