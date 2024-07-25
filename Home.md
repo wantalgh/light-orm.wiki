@@ -185,7 +185,7 @@ The above code is equivalent to executing:
 ```
 int affectedRows = client.ExecuteNone("INSERT users (user_name, reg_date) VALUES (@user_name, @reg_date)", new {user_name = "name", reg_date = DateTime.Now});
 ```
-If you need to return the auto-increment value of the newly inserted record, since System.Data does not have a related standard interface, the InsertModel method does not have a mechanism to automatically return the auto-increment value. but you can manually write SQL and then call the ExecuteObejct method to achieve this function:
+If you need to return the auto-increment value of the newly inserted record, since System.Data does not have a related standard interface, the InsertModel method does not have a mechanism to automatically return the auto-increment value. but you can manually write SQL and then call the ExecuteScalar method to achieve this function:
 Assuming the Id of the User table in SqlServer is an INT type auto-incrment field, you can return the auto-increment value of the new record like this:
 ```
 var sql = """
