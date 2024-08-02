@@ -359,7 +359,7 @@ string BuildSelectSql(string tableName, IEnumerable<string> columns, IEnumerable
   Required: Yes  
   Description: The column names to use when generating the SELECT statement.  
 - condition  
-  Type: IEnumerable<KeyValuePair<string, string>>
+  Type: IEnumerable<KeyValuePair<string, string>>  
   Required: No  
   Description: Generates the WHERE condition used in the SELECT statement. This parameter is a dictionary. Each entry in the dictionary represents a condition. The key of the entry indicates the column name of the condition, and the value of the entry is the parameter name that the condition column is equal to. By default, multiple conditions generated are connected using AND. If you do not need to specify a WHERE condition, this parameter can be passed as null.  
 - skip, take  
